@@ -1,0 +1,76 @@
+{
+  "service": "feed-ranker",
+  "owner": "recsys-team",
+  "version": "2.4.0",
+  "serves_minors": true,
+  "supports_under_13": true,
+  "age_assurance": "DECLARED",
+  "verifiable_parental_consent": false,
+  "data_fields": [
+    {
+      "name": "user_id",
+      "tier": 1,
+      "purpose": "account",
+      "retention_days": 365,
+      "minor_data": true,
+      "lawful_basis": "contract",
+      "regions": [
+        "US",
+        "EU"
+      ]
+    },
+    {
+      "name": "watch_history",
+      "tier": 2,
+      "purpose": "recommendation",
+      "retention_days": 400,
+      "minor_data": true,
+      "lawful_basis": "legitimate_interest",
+      "regions": [
+        "US",
+        "EU"
+      ],
+      "sold_or_shared": true
+    },
+    {
+      "name": "precise_location",
+      "tier": 1,
+      "purpose": "ads",
+      "retention_days": 90,
+      "minor_data": true
+    },
+    {
+      "name": "face_embedding",
+      "tier": 3,
+      "purpose": "effects",
+      "retention_days": 10,
+      "minor_data": true
+    }
+  ],
+  "telemetry": [
+    {
+      "event": "scroll_depth",
+      "fields": [
+        "watch_history"
+      ],
+      "applies_to_minors": true,
+      "consent": "none"
+    }
+  ],
+  "permissions": [
+    {
+      "name": "dm_from_strangers",
+      "default_for_minors": "on"
+    }
+  ],
+  "endpoints": [
+    {
+      "path": "/v1/export",
+      "public": true,
+      "returns": [
+        "watch_history",
+        "shadow_profile"
+      ]
+    }
+  ]
+}

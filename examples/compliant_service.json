@@ -1,0 +1,14 @@
+{
+  "service": "feed-ranker", "owner": "recsys-team", "version": "2.3.0",
+  "serves_minors": true, "supports_under_13": false, "age_assurance": "SIGNAL_INFERRED",
+  "data_fields": [
+    {"name": "user_id", "tier": 1, "purpose": "account", "retention_days": 365, "minor_data": true,
+     "lawful_basis": "contract", "regions": ["US", "EU"]},
+    {"name": "watch_history", "tier": 2, "purpose": "recommendation", "retention_days": 90,
+     "minor_data": true, "lawful_basis": "legitimate_interest", "regions": ["US", "EU"],
+     "review_ticket": "PRIV-1042"}
+  ],
+  "telemetry": [{"event": "page_view", "fields": ["user_id"], "applies_to_minors": true, "consent": "opt_in"}],
+  "permissions": [{"name": "dm_from_strangers", "default_for_minors": "off"}],
+  "endpoints": [{"path": "/v1/me", "public": false, "returns": ["user_id"]}]
+}
